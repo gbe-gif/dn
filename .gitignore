@@ -1,0 +1,6 @@
+dist/
+design/
+DESIGN.md
+node_modules/
+*.log
+.env*
