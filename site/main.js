@@ -43,28 +43,53 @@ const home=()=>`<section class="cover edge">
  <p>광룡 던전 입구 근처의 유일한 절대 안전지대입니다. 중정에는 우물과 빨랫줄이 있고, 방마다 욕실이 있습니다.</p>
  <p>숙박비는 1인 1박 10골드입니다.<br>영이 하나 더 붙은 게 맞습니다.</p>
  ${route('inn','저택과 중정'+arrow,'trail')}${topic('wild')}${topic('roads')}</div></section></div>`
-const roomName = key=>spaces[key]?.[0]||key+'호'
+const roomNumber = key=>key.replace('-', '~')
+const roomName = key=>spaces[key]?.[0]||roomNumber(key)+'호'
 const floorOf = key=>spaces[key]?1:Number(key[0])
 const roomURL = key=>'inn/'+floorOf(key)+'/'+key
 const guestURL = person=>'guests/'+person.id
 const area=(id)=>groups.findIndex(group=>group[1].includes(id))
-const roomsAt = n=>n===1?Object.keys(spaces):Array.from({length:n===2?10:8},(_,i)=>String(n*100+i+1))
+const floorKeys = {
+ 1:Object.keys(spaces),
+ 2:['201','202','203','204','205-210'],
+ 3:['301','302','303','304-308']
+}
+const roomsAt = n=>floorKeys[n]||[]
+function livingSpaces(tabs){
+ const garcia=guests.find(person=>person.room==='master')
+ const rooms=roomsAt(1).map(key=>{
+  const [name,description]=spaces[key]
+  return `<section id="space-${key}" tabindex="-1">
+   <h3>${name}</h3>
+   <div><p>${description}</p>
+   ${key==='master'?route(guestURL(garcia),'가르시아 명부 보기'+arrow,'host-link'):''}</div>
+  </section>`
+ }).join('')
+ return `<div class="wrap living">
+  <nav class="tabs" aria-label="층 선택">${tabs}</nav>
+  <h2>1층 생활 공간</h2>${rooms}
+ </div>`
+}
 const floors = ['저택과 중정','생활 공간','남자 객실','여자 객실']
-const manor=()=>`<div class="levels">${[3,2,1].map(n=>route('inn/'+n,`<span>${n}F</span><div><h3>${floors[n]}</h3>${['','주방 · 식당 · 마스터룸 등','201호 ~ 210호','301호 ~ 308호'][n]}</div>${arrow}`)).join('')}</div>`
+const manor=()=>`<div class="levels">${[3,2,1].map(n=>route('inn/'+n,`<span>${n}F</span><div><h3>${floors[n]}</h3>${['','당신의 방 · 마스터룸 등','201호 ~ 210호','301호 ~ 308호'][n]}</div>${arrow}`)).join('')}</div>`
 function inn(n,key,style){
  n=Number(n)
  if(![1,2,3].includes(n)) n=0
  const keys=roomsAt(n)
+ // Previously shared links to individual short-stay rooms open the shared entry.
+ if(n===2 && /^20[5-9]$|^210$/.test(key))key='205-210'
+ if(n===3 && /^30[4-8]$/.test(key))key='304-308'
  if(!keys.includes(key))key=keys[0]
  const list=style==='list'
  const person=guests.find(o=>o.room===key)
  const tabs=floors.map((s,i)=>route('inn'+(i?'/'+i:''),i?i+'층<span> · '+s+'</span>':s,'',n===i)).join('')
+ if(n===1)return livingSpaces(tabs)
  const pane= n?`<div class="rack-heading"><h2>${n}층 ${floors[n]}</h2>${route(roomURL(key)+(list?'':'/list'),icon(list?'key':'list')+(list?'열쇠판 보기':'목록 보기'))}</div>
  <div class="rack floor${n} ${list?'listing':''}" aria-label="공간 선택">
  ${keys.map(k=>{
   const who=guests.find(o=>o.room===k)
-  const label=who?.name||(n===1?'':'단기')
-  return route(roomURL(k)+(list?'/list':''),`<span class="tag">${n===1?roomName(k):k+(list?'호':'')}</span><span class="tagname">${label}</span>${list?arrow:''}`,'',key===k)
+  const label=who?.name||'단기 객실'
+  return route(roomURL(k)+(list?'/list':''),`<span class="tag">${list?roomName(k):roomNumber(k)}</span><span class="tagname">${label}</span>${list?arrow:''}`,who?'':'short-stay',key===k)
  }).join('')}</div>`:manor()
  const links=person?.links||[]
  const pager=idx=>{const k=keys[(keys.indexOf(key)+keys.length+idx)%keys.length];return route(roomURL(k)+(list?'/list':''),idx===-1?'← '+roomName(k):roomName(k)+' →')}
@@ -74,20 +99,23 @@ function inn(n,key,style){
  <p>3층 석조 저택이 중정을 둘러싸고 있습니다. 중정에는 우물과 빨랫줄, 회랑이 있습니다.</p>
  ${photo(findArt('court'))}
  ${route('guests/garcia','초대 변경백　 가르시아'+arrow,'trail')}${topic('march')}`:
- `${head(n===1?'FIRST FLOOR':'ROOM '+key)}
- <div class="who"><h2>${person?.name||roomName(key)}</h2><span>${n===1?'1층':person?'장기 투숙객':'단기 객실'}</span></div>
+ `${head('ROOM '+roomNumber(key))}
+ <div class="who"><h2>${person?.name||roomName(key)}</h2><span>${person?'장기 투숙객':'단기 객실'}</span></div>
  ${person?button(guestURL(person),'투숙객 명부 펼치기','book'):''}
  ${photo(art)}
- ${n===1?'<p>'+spaces[key][1]+'</p>':person?'':'<p>'+floors[n]+'입니다. 단기 투숙 시 1인 1박 10골드이며 기본 식사와 객실 내 욕실이 제공됩니다.</p>'}
- <div class="fact"><span>${n===1?'공간':'객실'}</span>${n}층 · ${roomName(key)}</div>
+ ${person?'':'<p>'+floors[n]+'입니다. 단기 투숙 시 1인 1박 10골드이며 기본 식사와 객실 내 욕실이 제공됩니다.</p>'}
+ <div class="fact"><span>객실</span>${n}층 · ${roomName(key)}</div>
  ${links.map(id=>route('world/'+id,'<span>관련 기록</span>'+places[id][0]+arrow,'fact')).join('')}
- ${person?'':n===1?route('inn','저택과 중정'+arrow,'trail'):route('home','숙박 안내'+arrow,'trail')}
+ ${person?'':route('home','숙박 안내'+arrow,'trail')}
  <div class="pager">${pager(-1)}${pager(1)}</div>`
  return `${!n&&art?'<div class="wrap inn-panorama">'+photo(art,'panorama')+'</div>':''}<div class="wrap split inn"><div><nav class="tabs" aria-label="층 선택">${tabs}</nav>${pane}</div>
  <article class="record" aria-live="polite">${details}</article></div>`
 }
 function people(id){
  const o=guests.find(obj=>obj.id===id)||guests[0]
+ const index=guests.indexOf(o)
+ const prev=guests[(index+guests.length-1)%guests.length]
+ const next=guests[(index+1)%guests.length]
  const art=findArt(o.id)
  const roster=(start,end)=>guests.slice(start,end).map(person=>route(guestURL(person),`<span>${roomName(person.room)}</span>${person.name}${arrow}`,'',o===person)).join('')
  const relatedGuests=(o.people||[]).map(personId=>{
@@ -99,7 +127,7 @@ function people(id){
  <article class="record ${art?'portrait':''}">${photo(art)}
  <div class="personal">${head(o.room==='master'?'MASTER ROOM':'ROOM '+o.room)}
  <div class="who"><h2>${o.name}</h2><span>${o.role||'장기 투숙객'}</span></div>
- <div class="badges"><span>${guests.indexOf(o)<5?'남성':'여성'}</span>${(o.badges||[]).map(v=>'<span>'+v+'</span>').join('')}</div>
+ <div class="badges"><span>${index<5?'남성':'여성'}</span>${(o.badges||[]).map(v=>'<span>'+v+'</span>').join('')}</div>
  <blockquote>${o.quote}${o.thought?`<button type="button" class="thought" aria-pressed="false" aria-label="속마음 강조 · ${o.thought}"><em>${o.thought}</em></button>`:''}</blockquote>
  <p>${o.bio}</p>
  ${o.payment?`<div class="fact guest-payment"><span>숙박비</span><strong>${o.payment}</strong></div>`:''}
@@ -108,9 +136,12 @@ function people(id){
  ${o.habits?'<h3>민박 생활</h3><p>'+o.habits+'</p>':''}
  ${o.identity?'<p class="identity">'+o.identity+'</p>':''}
  ${o.note?'<p class="guest-note">'+o.note+'</p>':''}
+ ${o.history?'<h3>과거사</h3><p>'+o.history+'</p>':''}
  </section>
- ${o.secret?'<details class="guest-secret"><summary>과거사</summary><p>'+o.secret+'</p></details>':''}
- ${route(roomURL(o.room),floorOf(o.room)+'층 · '+roomName(o.room)+' 찾아가기'+arrow,'trail')}
+ <nav class="guest-pager" aria-label="명부 순서로 이동">
+  ${route(guestURL(prev),'<span>← 이전 인물</span>'+prev.name)}
+  ${route(guestURL(next),'<span>다음 인물 →</span>'+next.name)}
+ </nav>
  ${relatedGuests}
  ${(o.links||[]).map(topic).join('')}
  ${art?route('gallery/'+o.id,o.name+' 수록 이미지'+arrow,'trail'):''}
@@ -270,6 +301,14 @@ function render(){
  const current=Array.from(main.querySelectorAll('a')).find(a=>a.getAttribute('href')===(state?.focus||(keep?'#'+hash:'')))
  ;(current||main).focus({preventScroll:true})
  window.scrollTo(0,state?.y??(keep?prevY:0))
+ if(page==='inn' && id==='1' && Object.hasOwn(spaces,key) && state?.y==null){
+  const space=document.getElementById('space-'+key)
+  space.focus({preventScroll:true})
+  space.scrollIntoView({block:'start'})
+ }
+ if(page==='guests' && previous.split('/')[0]==='guests' && state?.y==null){
+  main.querySelector('.guests .record').scrollIntoView({block:'start'})
+ }
  previous=hash
 }
 main.addEventListener('load',e=>{
