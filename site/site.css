@@ -172,6 +172,19 @@ details[open] summary:after{content:"−"}
 #places a[aria-current]{background:linear-gradient(110deg,#eaaa5e,#ffdb99,#e7b15f);color:#27212a;clip-path:var(--cut)}
 #places details[open]{padding-bottom:14px}
 .atlas article{font-size:18px}
+.interview{margin:32px 0;border-block:1px solid var(--rule);padding-bottom:26px}
+.interview-body{display:grid;grid-template-columns:36% 1fr;gap:4%;align-items:start}
+.interview figure,.interview dl,.interview dd{margin:0}
+.interview img{display:block}
+.interview figcaption{font-size:12px;line-height:1.55;margin-top:8px;opacity:.4;word-break:normal}
+.interview dt,.interview dd{display:grid;grid-template-columns:1.6em 1fr;line-height:1.75}
+.interview dt{font-weight:700;color:var(--bronze);margin-bottom:8px}
+.interview dd+dt{margin-top:24px}
+.interview span{font:bold 1.12em/1.55 Georgia;color:var(--bronze)}
+@media(max-width:1120px){
+ .interview-body{display:block}
+ .interview figure{max-width:330px;margin:0 auto 24px}
+}
 .place-neighbors{display:grid;gap:7px;margin-top:34px}
 .place-step{
  display:grid;grid-template-columns:5.1em minmax(0,1fr) auto;align-items:center;gap:12px;

@@ -113,6 +113,17 @@ const galleryCodes = {garcia:'G', felician:'F', berengar:'B', fritz:'Z', veil:'V
 images.push(...guests.flatMap(({id,name}) => Array.from({length:11}, (_,i) => ({
  guest:id, galleryOnly:true, alt:`${name} 수록 이미지 ${i+1}`, src:`https://gbe88.uk/Dn/${galleryCodes[id]}_${i+1}.webp`
 }))))
+const witnessPhoto = {
+ src:'assets/axioma-witness.png', width:832, height:1216,
+ alt:'익명의 A씨 · 온몸이 털로 뒤덮인 악시오마 마탑 소속 5서클 마법사'
+}
+images.push(witnessPhoto)
+const witnessInterview = [
+ ['사건 당일 기억나시는 게 있으신가요?',
+  '그날 마탑 점심은 우람싹감자튀김에 심해 숙성 초롱당나귀 두루치기였었습니다. 다들 점심 후에 공정무역으로 유명한 왕궁둥짝원두로 커피나 마시자 했죠. 제가 딱 신형 마도머신에 원두를 넣는 순간... 세상이 어두워졌습니다.'],
+ ['원래대로 돌아오신다면 무엇을 가장 먼저 하고 싶으신가요?',
+  '던전산 심부 유황 소금 스크럽으로 피부 전체를 빡빡 문지르고, 분홍발코뿔소 우유로 만든 바디로션을 바르고 썬탠하고 싶어요.']
+]
 const spaces = {
  yours:['당신의 방','당신은 던전 변경백 가르시아의 수양자녀입니다. 가르시아의 손에서 스무 해 동안 자랐고, 지금은 그에게 민박집 운영을 일임받은 주인장입니다.'],
  master:['마스터룸','당신의 양부이자 초대 던전 변경백인 가르시아가 지내는 방입니다.'],

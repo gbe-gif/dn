@@ -168,6 +168,17 @@ function nearbyPlaces(currentPlace){
  })
  return `<nav class="place-neighbors" aria-label="장소 목록 순서대로 둘러보기">${entries.join('')}</nav>`
 }
+function interview(){
+ return `<section class="interview">
+ <h3>발모재난 피해자 인터뷰</h3>
+ <div class="interview-body">
+ <figure>${photo(witnessPhoto)}
+ <figcaption>※ 피해자의 요청에 따라 얼굴을 모자이크 처리하지 않았습니다. 어차피 보이지 않습니다.</figcaption></figure>
+ <dl>${witnessInterview.map(([question,answer])=>`
+ <dt><span>Q.</span>${question}</dt>
+ <dd><span>A.</span>${answer}</dd>`).join('')}</dl>
+ </div></section>`
+}
 function world(key){
  const id=Object.hasOwn(places,key)?key:'dungeon', group=area(id)
  const [name,en,lines,note]=places[id]
@@ -180,6 +191,7 @@ function world(key){
  <article class="record"><div class="place"><div class="where">${icon('pin')}노바렌 제국 ${group===3?'':' / '+groups[group][0]}</div><h2>${name}</h2><small>${en}</small></div>
  ${photo(findArt(id),'panorama')}
  ${article}${id==='roads'?roads():''}
+ ${id==='axioma'?interview():''}
  ${note?'<blockquote>'+note+'</blockquote>':''}
  ${links}
  ${nearbyPlaces(id)}
@@ -327,7 +339,8 @@ main.onclick=e=>{
    const visiblePhotos=new Set(Array.from(main.querySelectorAll('[data-photo]:not([hidden])'),button=>images[button.dataset.photo]))
    slides=gallerySet.filter(im=>visiblePhotos.has(im))
   }else{
-   slides=images.filter(im=>!im.galleryOnly)
+   const selected=images[trigger.dataset.photo]
+   slides=selected===witnessPhoto?[witnessPhoto]:images.filter(im=>!im.galleryOnly && im!==witnessPhoto)
   }
   showImage(slides.indexOf(images[trigger.dataset.photo]))
  }
