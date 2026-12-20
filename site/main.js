@@ -171,6 +171,7 @@ function nearbyPlaces(currentPlace){
 function interview(){
  return `<section class="interview">
  <h3>발모재난 피해자 인터뷰</h3>
+ <p class="interview-warning">※ 피해자의 충격적인 모습이 나옵니다. 바야바 트라우마 등의 심약자분들은 주의 바랍니다.</p>
  <div class="interview-body">
  <figure>${photo(witnessPhoto)}
  <figcaption>※ 피해자의 요청에 따라 얼굴을 모자이크 처리하지 않았습니다. 어차피 보이지 않습니다.</figcaption></figure>

@@ -173,6 +173,7 @@ details[open] summary:after{content:"−"}
 #places details[open]{padding-bottom:14px}
 .atlas article{font-size:18px}
 .interview{margin:32px 0;border-block:1px solid var(--rule);padding-bottom:26px}
+.interview .interview-warning{font-size:13px;line-height:1.55;color:var(--soft);margin:0 0 14px}
 .interview-body{display:grid;grid-template-columns:36% 1fr;gap:4%;align-items:start}
 .interview figure,.interview dl,.interview dd{margin:0}
 .interview img{display:block}
