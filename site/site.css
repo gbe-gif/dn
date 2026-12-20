@@ -378,6 +378,7 @@ a.place-step:hover{background:#fcf0df;border-color:#b5854e}
 .residents a:hover{transform:translateY(-3px);color:var(--bronze)}
 .residents a:hover img{filter:brightness(1.05)}
 .badges strong{font-weight:500;font-size:16px}
+@media(max-width:930px){.badges .tower-master-name{flex-basis:100%}}
 @media(max-width:930px){.residents>div{grid-template-columns:repeat(4,1fr);gap:16px 8px}.residents a{font-size:14px}.residents{margin-top:34px}.residents h2{font-size:27px}}
 @media(max-width:365px){.residents a{font-size:12px}.map a{padding:6px;font-size:13px}}
 

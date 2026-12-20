@@ -185,7 +185,7 @@ function world(key){
  const [name,en,lines,note]=places[id]
  const index=groups.map(([name,keys],i)=>`<details ${group===i?'open':''}><summary>${name}</summary>${keys.map(k=>route('world/'+k,places[k][0],'',id===k)).join('')}</details>`).join('')
  const known={frontis:['남성','66세'],axioma:['남성','120세','외형 38세','9서클'],ebenhardt:['남성','72세']}[id]
- const badges=known?`<div class="badges">${id==='axioma'?'<strong>마탑주 오스발트</strong>':''}${known.map(a=>'<span>'+a+'</span>').join('')}</div>`:''
+ const badges=known?`<div class="badges">${id==='axioma'?'<strong class="tower-master-name">마탑주 오스발트</strong>':''}${known.map(a=>'<span>'+a+'</span>').join('')}</div>`:''
  const article=lines.map(l=>l.startsWith('§')?'<h3>'+l.slice(1)+'</h3>'+badges:'<p>'+l+'</p>').join('')
  const links=guests.filter(o=>o.links?.includes(id)).map(o=>route(guestURL(o),'관련 인물　'+o.name+arrow,'trail')).join('')
  return `<div class="wrap split atlas"><aside><button id="location" aria-controls="places" aria-expanded="false">${icon('compass')}장소 목록<span>${groups[group][0]}　⌄</span></button><nav id="places" aria-label="장소 목록">${index}</nav></aside>
