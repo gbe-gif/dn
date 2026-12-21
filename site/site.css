@@ -72,7 +72,7 @@ footer a{font:700 17px var(--serif);color:white}
 .fees strong{font-size:clamp(15px,1.25vw,19px);font-weight:500}
 .welcome{margin:66px auto 0;max-width:760px}
 .welcome.with-art{max-width:none}
-.welcome.with-art>.photo{margin-bottom:30px}
+.welcome.with-art>.photo{margin-top:30px}
 .welcome.with-art>div{max-width:760px;margin:auto}
 .inn-panorama{margin-top:34px}
 .welcome p,.record p{margin:1.1em 0;line-height:1.85}
@@ -306,7 +306,6 @@ a.place-step:hover{background:#fcf0df;border-color:#b5854e}
  .fees strong{font-size:15px}
  .fees>div+div{row-gap:0}
  .welcome,.welcome.with-art{display:block;margin-top:38px}
- .welcome .photo{margin-bottom:30px}
  .welcome h2{font-size:26px;margin:12px 0}
  .band{height:85px;background-image:url('assets/band-small.webp');background-size:auto 100%;background-position:right}
  .band h1{font-size:clamp(21px,7vw,29px);margin:0}
