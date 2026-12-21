@@ -77,6 +77,7 @@ footer a{font:700 17px var(--serif);color:white}
 .welcome-notice{margin:22px 0 12px;padding:15px 0 15px 1.45em;border-block:1px solid var(--rule);line-height:1.7}
 .welcome-notice li+li{margin-top:7px}
 .welcome-notice li::marker{content:"◆  ";color:var(--bronze);font-size:.65em}
+.welcome-notice .fee-aside{margin-inline-start:.4em;font:inherit;font-size:.82em;letter-spacing:normal;color:inherit;opacity:.4}
 .inn-panorama{margin-top:34px}
 .record p{margin:1.1em 0;line-height:1.85}
 .band{background:var(--slate) url('assets/band.webp') right center/auto 100% no-repeat;height:clamp(128px,11.8vw,190px);display:flex;align-items:center}

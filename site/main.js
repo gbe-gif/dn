@@ -39,8 +39,7 @@ const home=()=>`<section class="cover edge">
   <li>변경백 본저인 이 민박집은 가르시아와 주인장인 당신이 함께 운영합니다.</li>
   <li>광룡 던전 입구 근처의 유일한 절대 안전지대입니다.</li>
   <li>중정에는 우물과 빨랫줄이 있고, 방마다 욕실이 있습니다.</li>
-  <li>숙박비는 1인 1박 10골드입니다.</li>
-  <li>영이 하나 더 붙은 게 맞습니다.</li>
+  <li>숙박비는 1인 1박 10골드입니다. <small class="fee-aside">0이 하나 더 붙은 게 맞습니다.</small></li>
  </ul>
  ${route('inn','저택과 중정'+arrow,'trail')}${topic('wild')}${topic('roads')}</div>
  ${photo(findArt('manor'),'panorama')}
