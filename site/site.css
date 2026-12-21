@@ -71,9 +71,6 @@ footer a{font:700 17px var(--serif);color:white}
 .fees span{font-size:14px;color:#505963}
 .fees strong{font-size:clamp(15px,1.25vw,19px);font-weight:500}
 .welcome{margin:66px auto 0;max-width:760px}
-.welcome.with-art{max-width:none}
-.welcome.with-art>.photo{margin-top:30px}
-.welcome.with-art>div{max-width:760px;margin:auto}
 .welcome-notice{margin:22px 0 12px;padding:15px 0 15px 1.45em;border-block:1px solid var(--rule);line-height:1.7}
 .welcome-notice li+li{margin-top:7px}
 .welcome-notice li::marker{content:"◆  ";color:var(--bronze);font-size:.65em}
@@ -309,7 +306,7 @@ a.place-step:hover{background:#fcf0df;border-color:#b5854e}
  .fees span{font-size:13px}
  .fees strong{font-size:15px}
  .fees>div+div{row-gap:0}
- .welcome,.welcome.with-art{display:block;margin-top:38px}
+ .welcome{margin-top:38px}
  .welcome h2{font-size:26px;margin:12px 0}
  .band{height:85px;background-image:url('assets/band-small.webp');background-size:auto 100%;background-position:right}
  .band h1{font-size:clamp(21px,7vw,29px);margin:0}

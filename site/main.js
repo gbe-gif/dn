@@ -32,8 +32,8 @@ const home=()=>`<section class="cover edge">
  </div>
  </section>
  <div class="wrap guide">
- <section class="welcome ${findArt('manor')?'with-art':''}">
- <div><small>WELCOME</small><h2>오늘은 여기서 쉬어 가세요.</h2>
+ <section class="welcome">
+ <small>WELCOME</small><h2>오늘은 여기서 쉬어 가세요.</h2>
  <ul class="welcome-notice">
   <li>이곳은 가르시아 폰 던전이 다스리는 던전 변경백령입니다.</li>
   <li>변경백 본저인 이 민박집은 가르시아와 주인장인 당신이 함께 운영합니다.</li>
@@ -41,8 +41,7 @@ const home=()=>`<section class="cover edge">
   <li>중정에는 우물과 빨랫줄이 있고, 방마다 욕실이 있습니다.</li>
   <li>숙박비는 1인 1박 10골드입니다. <small class="fee-aside">0이 하나 더 붙은 게 맞습니다.</small></li>
  </ul>
- ${route('inn','저택과 중정'+arrow,'trail')}${topic('wild')}${topic('roads')}</div>
- ${photo(findArt('manor'),'panorama')}
+ ${route('inn','저택과 중정'+arrow,'trail')}${topic('wild')}${topic('roads')}
  </section>
  <div class="fees">
  <div><small>GUEST GUIDE</small><h2>숙박 안내</h2></div>
