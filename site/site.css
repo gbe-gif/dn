@@ -45,18 +45,17 @@ footer a{font:700 17px var(--serif);color:white}
 .edge:before,.edge:after{position:absolute;content:"";bottom:0;left:0;right:0;pointer-events:none}
 .edge:before{height:9px;background:linear-gradient(#191e29,#758090,#292e39,#151e28)}
 .edge:after{bottom:-13px;margin:auto;width:67px;height:20px;clip-path:polygon(0 0,100% 0,74% 72%,50% 100%,26% 72%);background:linear-gradient(45deg,#efb75f 50%,transparent 50%) center/8px 8px no-repeat,#2a3340}
-.cover{height:clamp(480px,41.667vw,735px);background:url('assets/arch.webp') center /100% 100% no-repeat #222b39;isolation:isolate}
-.hero-copy{position:absolute;inset:0;text-align:center;font-size:clamp(12px,1.12vw,19px)}
+.cover{--arch-height:clamp(350px,35vw,510px);background:url('assets/arch.webp') center top /100% var(--arch-height) no-repeat #222b39;isolation:isolate}
+.hero-copy{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:calc(var(--arch-height) * .34) 12px 24px;text-align:center;font-size:clamp(12px,1.12vw,19px)}
 .hero-copy:before,.hero-copy:after{position:absolute;top:62%;width:20%;aspect-ratio:1;content:"";border-radius:50%;background:radial-gradient(#ffe3a075,#ffb04225 32%,transparent 65%);pointer-events:none;animation:glow 5s ease-in-out infinite alternate;transform:translate(-50%,-50%)}
 .hero-copy:before{left:23.3%}
 .hero-copy:after{left:76.7%;animation-delay:-3s}
 @keyframes glow{0%,15%{opacity:.15}85%,100%{opacity:.8}}
-.kicker,.cover h1,.cover p,.actions{position:absolute;left:0;right:0}
-.kicker{top:33%;letter-spacing:.22em;color:#ffd496}
-.cover h1{top:40%;width:38.2%;margin:auto;filter:drop-shadow(0 3px #111b2a)}
+.kicker{letter-spacing:.22em;color:#ffd496}
+.cover h1{width:min(43%,455px);filter:drop-shadow(0 3px #111b2a)}
 .cover h1 img{width:100%}
-.cover p{top:62.7%;font-size:clamp(19px,1.82vw,31px);letter-spacing:-.015em}
-.actions{top:77%;display:flex;align-items:center;justify-content:center;gap:48px;font-size:17px}
+.cover p{font-size:clamp(19px,1.82vw,31px);letter-spacing:-.015em}
+.actions{display:flex;align-items:center;justify-content:center;gap:48px;font-size:17px}
 .action,.secondary{min-height:58px;padding:0 23px;gap:16px}
 .action{clip-path:var(--cut);position:relative;background:linear-gradient(110deg,#dea454,#ffdc9f,#f1b55f);color:#232631;min-width:232px;font-weight:700;justify-content:space-between}
 .action:before{content:"";position:absolute;inset:4px;border:1px solid #522f1b55;clip-path:var(--cut)}
@@ -70,7 +69,7 @@ footer a{font:700 17px var(--serif);color:white}
 .fees svg{grid-row:span 2;align-self:center;color:var(--bronze);width:38px;height:38px}
 .fees span{font-size:14px;color:#505963}
 .fees strong{font-size:clamp(15px,1.25vw,19px);font-weight:500}
-.welcome{margin:66px auto 0;max-width:760px}
+.welcome{margin:34px auto 0;max-width:760px}
 .welcome-notice{margin:22px 0 12px;padding:15px 0 15px 1.45em;border-block:1px solid var(--rule);line-height:1.7}
 .welcome-notice li+li{margin-top:7px}
 .welcome-notice li::marker{content:"◆  ";color:var(--bronze);font-size:.65em}
@@ -254,11 +253,7 @@ a.place-step:hover{background:#fcf0df;border-color:#b5854e}
  #menu a[aria-current]:after{top:0;bottom:auto;left:22%;right:22%}
  #menu a:focus-visible{outline-offset:-4px}
  .band{background-size:auto 90%;background-position:calc(100% + 95px) center}
- .cover{height:435px}
- .cover h1{top:42%}
- .cover p{top:61%}
- .kicker{top:34%}
- .actions{top:75%;font-size:15px}
+ .actions{font-size:15px}
  .action,.secondary{min-height:50px;gap:10px;padding:0 15px}
  .actions .action{min-width:190px}
  .fees{grid-template-columns:repeat(4,1fr);padding:38px 0}
@@ -291,23 +286,23 @@ a.place-step:hover{background:#fcf0df;border-color:#b5854e}
  .tools{gap:3px;margin-right:-8px}
  #music span{display:none}
  #music svg{width:23px;height:23px}
- .cover{height:clamp(488px,140.77vw,600px);background-image:url('assets/arch-small.webp');background-size:min(100%,480px) 100%}
- .hero-copy{max-width:480px;margin:auto}
+ .cover{--arch-height:clamp(330px,88vw,412px);background-image:url('assets/arch-small.webp');background-size:min(100%,480px) var(--arch-height)}
+ .hero-copy{max-width:480px;margin:auto;gap:8px;padding:calc(var(--arch-height) * .29) 10px 20px}
  .hero-copy:before,.hero-copy:after{width:34%;top:32%}
  .hero-copy:before{left:22%}.hero-copy:after{left:78%}
- .kicker{top:37%;font-size:14px;letter-spacing:.12em}
- .cover h1{top:46%;width:72%}
- .cover p{top:61%;font-size:clamp(15px,4.45vw,21px)}
- .actions{top:74%;flex-direction:column;gap:6px;font-size:16px}
- .actions .action{min-width:min(230px,66vw);min-height:52px}
+ .kicker{font-size:13px;letter-spacing:.12em}
+ .cover h1{width:min(73%,290px)}
+ .cover p{font-size:clamp(15px,4.45vw,21px)}
+ .actions{flex-direction:column;gap:1px;font-size:15px}
+ .actions .action{min-width:min(210px,66vw);min-height:48px}
  .actions .secondary{min-height:44px;font-size:15px}
  .edge:after{width:46px;height:16px;bottom:-10px}
  .fees{grid-template-columns:1fr 1fr;gap:22px 10px;padding:35px 0}
  .fees span{font-size:13px}
  .fees strong{font-size:15px}
  .fees>div+div{row-gap:0}
- .welcome{margin-top:38px}
- .welcome h2{font-size:26px;margin:12px 0}
+ .welcome{margin-top:24px}
+ .welcome h2{font-size:clamp(23px,6.7vw,26px);margin:9px 0 12px}
  .band{height:85px;background-image:url('assets/band-small.webp');background-size:auto 100%;background-position:right}
  .band h1{font-size:clamp(21px,7vw,29px);margin:0}
  .band small{display:none}
