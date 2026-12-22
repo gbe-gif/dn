@@ -253,6 +253,7 @@ a.place-step:hover{background:#fcf0df;border-color:#b5854e}
  #menu a[aria-current]:after{top:0;bottom:auto;left:22%;right:22%}
  #menu a:focus-visible{outline-offset:-4px}
  .band{background-size:auto 90%;background-position:calc(100% + 95px) center}
+ .cover{background-size:cover}
  .actions{font-size:15px}
  .action,.secondary{min-height:50px;gap:10px;padding:0 15px}
  .actions .action{min-width:190px}
@@ -286,10 +287,9 @@ a.place-step:hover{background:#fcf0df;border-color:#b5854e}
  .tools{gap:3px;margin-right:-8px}
  #music span{display:none}
  #music svg{width:23px;height:23px}
- .cover{--arch-height:clamp(330px,88vw,412px);background-image:url('assets/arch-small.webp');background-size:min(100%,480px) var(--arch-height)}
+ .cover{--arch-height:clamp(330px,88vw,412px)}
  .hero-copy{max-width:480px;margin:auto;gap:8px;padding:calc(var(--arch-height) * .29) 10px 20px}
- .hero-copy:before,.hero-copy:after{width:34%;top:32%}
- .hero-copy:before{left:22%}.hero-copy:after{left:78%}
+ .hero-copy:before,.hero-copy:after{display:none}
  .kicker{font-size:13px;letter-spacing:.12em}
  .cover h1{width:min(73%,290px)}
  .cover p{font-size:clamp(15px,4.45vw,21px)}
